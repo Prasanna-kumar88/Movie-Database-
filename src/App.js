@@ -35,15 +35,19 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <Link to="/" className="logo">
-        <h1>
-          movie<span>DB</span>
-        </h1>
+        <h1>movieDB</h1>
       </Link>
 
       <div className="nav-links">
-        <Link to="/">Popular</Link>
-        <Link to="/top-rated">Top Rated</Link>
-        <Link to="/upcoming">Upcoming</Link>
+        <Link to="/">
+          <h2>Popular</h2>
+        </Link>
+        <Link to="/top-rated">
+          <h2>Top Rated</h2>
+        </Link>
+        <Link to="/upcoming">
+          <h2>Upcoming</h2>
+        </Link>
       </div>
 
       <form className="search-form" onSubmit={handleSearch}>
@@ -114,7 +118,7 @@ const Pagination = ({page, totalPages, onPageChange}) => (
 
 // Reusable Movie List Component
 
-const MovieList = ({title, endpoint}) => {
+const MovieList = ({endpoint}) => {
   const [movies, setMovies] = useState([])
   const [page, setPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
@@ -156,14 +160,15 @@ const MovieList = ({title, endpoint}) => {
 
   return (
     <main className="page-container">
-      <h1 className="page-title">{title}</h1>
-      {loading ? (
-        <h2 className="status">Loading movies...</h2>
-      ) : error ? (
-        <h2 className="status error">{error}</h2>
-      ) : movies.length === 0 ? (
+      {loading && <h2 className="status">Loading movies...</h2>}
+
+      {!loading && error && <h2 className="status error">{error}</h2>}
+
+      {!loading && !error && movies.length === 0 && (
         <p className="status">No movies found.</p>
-      ) : (
+      )}
+
+      {!loading && !error && movies.length > 0 && (
         <>
           <div className="movie-grid">
             {movies.map(movie => (
@@ -184,21 +189,15 @@ const MovieList = ({title, endpoint}) => {
 
 // Popular Movies
 
-const PopularMovies = () => (
-  <MovieList title="Popular Movies" endpoint="/movie/popular" />
-)
+const PopularMovies = () => <MovieList endpoint="/movie/popular" />
 
 // Top Rated Movies
 
-const TopRatedMovies = () => (
-  <MovieList title="Top Rated Movies" endpoint="/movie/top_rated" />
-)
+const TopRatedMovies = () => <MovieList endpoint="/movie/top_rated" />
 
 // Upcoming Movies
 
-const UpcomingMovies = () => (
-  <MovieList title="Upcoming Movies" endpoint="/movie/upcoming" />
-)
+const UpcomingMovies = () => <MovieList endpoint="/movie/upcoming" />
 
 // Search Results Component
 
@@ -248,13 +247,15 @@ const SearchResults = ({query}) => {
     <main className="page-container">
       <h1 className="page-title">Search Results for &quot;{query}&quot;</h1>
 
-      {loading ? (
-        <h2 className="status">Searching movies...</h2>
-      ) : error ? (
-        <h2 className="status error">{error}</h2>
-      ) : movies.length === 0 ? (
+      {loading && <h2 className="status">Searching movies...</h2>}
+
+      {!loading && error && <h2 className="status error">{error}</h2>}
+
+      {!loading && !error && movies.length === 0 && (
         <p className="status">No movies found.</p>
-      ) : (
+      )}
+
+      {!loading && !error && movies.length > 0 && (
         <>
           <div className="movie-grid">
             {movies.map(movie => (
@@ -380,9 +381,9 @@ const MovieDetails = () => {
       <section className="cast-section">
         <h2>Cast &amp; Crew</h2>
 
-        {cast.length === 0 ? (
-          <p>No cast information available.</p>
-        ) : (
+        {cast.length === 0 && <p>No cast information available.</p>}
+
+        {cast.length > 0 && (
           <div className="cast-grid">
             {cast.slice(0, 20).map(member => (
               <div
